@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookMyShow — Full Stack Capstone</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>Web Development <span>Capstone</span></h1>
+    </div>
+    <div class="nav-right">
+      <span class="badge" id="onlineBadge">Online: 1</span>
+      <div id="userControls">
+        <button class="btn btn-outline" id="openAuthBtn">Login / Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="showsTab">Browse Shows</button>
+      <button class="tab" data-tab="bookingsTab">My Bookings</button>
+      <button class="tab" data-tab="chatTab">Live Chat & Updates</button>
+      <button class="tab hidden" id="adminTabBtn" data-tab="adminTab">Admin Panel</button>
+    </div>
+
+    <!-- Live Notification Banner -->
+    <div id="liveBanner" class="live-banner hidden"></div>
+
+    <!-- TAB 1: SHOWS -->
+    <section id="showsTab" class="tab-panel active">
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search shows or venues..." />
+        <select id="categoryFilter">
+          <option value="All">All Categories</option>
+          <option value="Movie">Movie</option>
+          <option value="Concert">Concert</option>
+          <option value="Comedy">Comedy</option>
+          <option value="Theatre">Theatre</option>
+          <option value="Sports">Sports</option>
+        </select>
+        <select id="cityFilter">
+          <option value="All">All Cities</option>
+          <option value="Delhi NCR">Delhi NCR</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bengaluru">Bengaluru</option>
+        </select>
+        <button class="btn btn-primary" id="applyFilterBtn">Filter</button>
+      </div>
+      <div id="showsGrid" class="shows-grid"></div>
+    </section>
+
+    <!-- TAB 2: MY BOOKINGS -->
+    <section id="bookingsTab" class="tab-panel">
+      <h2>My Ticket Bookings</h2>
+      <div id="bookingsList" class="list-stack"></div>
+    </section>
+
+    <!-- TAB 3: REAL-TIME CHAT & ACTIVITY -->
+    <section id="chatTab" class="tab-panel">
+      <div class="realtime-grid">
+        <div class="card">
+          <h3>Live Lobby Chat (Socket.IO)</h3>
+          <div id="chatMessages" class="chat-box"></div>
+          <form id="chatForm" class="chat-form">
+            <input type="text" id="chatInput" placeholder="Type a message..." required />
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Live Booking & Seat Feed (EventEmitter + Socket.IO)</h3>
+          <ul id="activityFeed" class="activity-feed"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ADMIN PANEL -->
+    <section id="adminTab" class="tab-panel">
+      <div class="admin-grid">
+        <div class="card">
+          <h3>Create New Show (Admin RBAC)</h3>
+          <form id="createShowForm" class="form-stack">
+            <input type="text" name="title" placeholder="Show Title" required />
+            <textarea name="description" placeholder="Short description" rows="2" required></textarea>
+            <div class="row-2">
+              <select name="category">
+                <option value="Movie">Movie</option>
+                <option value="Concert">Concert</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Theatre">Theatre</option>
+                <option value="Sports">Sports</option>
+              </select>
+              <input type="text" name="city" placeholder="City (e.g. Delhi NCR)" required />
+            </div>
+            <input type="text" name="venue" placeholder="Venue" required />
+            <div class="row-2">
+              <input type="datetime-local" name="showTime" required />
+              <input type="number" name="price" placeholder="Price (INR)" min="0" required />
+            </div>
+            <div class="row-2">
+              <input type="number" name="totalSeats" value="40" min="8" max="80" required />
+              <input type="url" name="posterUrl" placeholder="Poster URL (optional)" />
+            </div>
+            <button type="submit" class="btn btn-primary">Publish Show</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>All Platform Bookings</h3>
+          <div id="adminBookingsList" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="authTitle">Login to BookMyShow</h3>
+        <button class="close-btn" id="closeAuthBtn">&times;</button>
+      </div>
+      <div class="auth-switch">
+        <button class="btn btn-sm active" id="modeLoginBtn">Login</button>
+        <button class="btn btn-sm" id="modeRegisterBtn">Sign Up</button>
+      </div>
+      <form id="authForm" class="form-stack">
+        <input type="text" id="authName" placeholder="Full Name" class="hidden" />
+        <input type="email" id="authEmail" placeholder="Email Address" required />
+        <input type="password" id="authPassword" placeholder="Password (min 6 chars)" required />
+        <select id="authRole" class="hidden">
+          <option value="user">Role: User</option>
+          <option value="admin">Role: Admin (Demo)</option>
+        </select>
+        <button type="submit" class="btn btn-primary" id="authSubmitBtn">Login</button>
+      </form>
+      <div class="divider"><span>OR</span></div>
+      <a href="/api/auth/github" class="btn btn-github">Continue with GitHub OAuth</a>
+      <p class="hint">Seeded demo accounts: <code>user@bookmyshow.in</code> / <code>admin@bookmyshow.in</code> (password: <code>password123</code>)</p>
+    </div>
+  </div>
+
+  <!-- SEAT BOOKING MODAL -->
+  <div id="seatModal" class="modal hidden">
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h3 id="seatModalTitle">Select Seats</h3>
+        <button class="close-btn" id="closeSeatBtn">&times;</button>
+      </div>
+      <p id="seatModalMeta" class="muted"></p>
+      <div class="screen-bar">SCREEN / STAGE</div>
+      <div id="seatGrid" class="seat-grid"></div>
+      <div class="seat-legend">
+        <span><i class="box available"></i> Available</span>
+        <span><i class="box selected"></i> Selected</span>
+        <span><i class="box booked"></i> Booked</span>
+      </div>
+      <div class="booking-footer">
+        <div>
+          <strong>Selected:</strong> <span id="selectedSeatsText">None</span><br />
+          <strong>Total:</strong> ₹<span id="selectedTotalText">0</span>
+        </div>
+        <button class="btn btn-primary" id="confirmBookingBtn">Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

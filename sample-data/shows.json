@@ -1,0 +1,57 @@
+[
+  {
+    "title": "Interstellar: IMAX Re-Release",
+    "description": "Christopher Nolan's sci-fi epic returns to IMAX screens with remastered sound.",
+    "category": "Movie",
+    "city": "Delhi NCR",
+    "venue": "PVR Director's Cut, Ambience Mall",
+    "showTime": "2026-12-15T18:30:00.000Z",
+    "price": 550,
+    "totalSeats": 40,
+    "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&q=80"
+  },
+  {
+    "title": "Arijit Singh Live in Concert",
+    "description": "An unforgettable evening of soulful melodies and live orchestra.",
+    "category": "Concert",
+    "city": "Mumbai",
+    "venue": "Jio World Garden, BKC",
+    "showTime": "2026-12-20T14:00:00.000Z",
+    "price": 2499,
+    "totalSeats": 40,
+    "posterUrl": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&q=80"
+  },
+  {
+    "title": "Zakir Khan: Papa Yaar Tour",
+    "description": "Brand new stand-up special blending storytelling, nostalgia, and sharp humour.",
+    "category": "Comedy",
+    "city": "Bengaluru",
+    "venue": "Good Shepherd Auditorium",
+    "showTime": "2026-12-18T13:30:00.000Z",
+    "price": 999,
+    "totalSeats": 40,
+    "posterUrl": "https://images.unsplash.com/photo-1585699324551-f6c309eedeca?w=600&q=80"
+  },
+  {
+    "title": "Mughal-e-Azam: The Broadway Musical",
+    "description": "Live theatrical spectacle with classical Kathak, live singing, and grand sets.",
+    "category": "Theatre",
+    "city": "Delhi NCR",
+    "venue": "Jawaharlal Nehru Indoor Auditorium",
+    "showTime": "2026-12-22T12:30:00.000Z",
+    "price": 1500,
+    "totalSeats": 40,
+    "posterUrl": "https://images.unsplash.com/photo-1503095396549-807759245b35?w=600&q=80"
+  },
+  {
+    "title": "India vs Australia \u2014 T20 Showdown",
+    "description": "High-voltage international T20 clash under the floodlights.",
+    "category": "Sports",
+    "city": "Mumbai",
+    "venue": "Wankhede Stadium",
+    "showTime": "2026-12-26T13:30:00.000Z",
+    "price": 1800,
+    "totalSeats": 40,
+    "posterUrl": "https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600&q=80"
+  }
+]

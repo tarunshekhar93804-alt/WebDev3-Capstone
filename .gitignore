@@ -1,0 +1,18 @@
+node_modules/
+.env.example
+.DS_Store
+npm-debug.log*
+.env
+.env.local
+.env.*.local
+# Logs
+npm-debug.log*
+*.log
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Optional: ignore zip archives or local temp files
+*.zip
